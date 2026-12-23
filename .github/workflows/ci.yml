@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,13 +24,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt 2>&1 | tee -a log.txt
 
       - name: Run tests
-        run: python -m pytest
+        run: python -m pytest 2>&1 | tee -a log.txt
 
       - name: Build Docker image
-        run: docker build -t ai-cicd:${{ github.sha }} .
+        run: docker build -t ai-cicd:${{ github.sha }} . 2>&1 | tee -a log.txt
 
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.35.0
@@ -35,3 +39,14 @@ jobs:
           severity: CRITICAL
           ignore-unfixed: true
           exit-code: "1"
+          output: trivy.txt
+
+      - name: Show scan result
+        if: always()
+        run: cat trivy.txt || true
+
+      - name: Explain failure with AI
+        if: failure()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python explain.py

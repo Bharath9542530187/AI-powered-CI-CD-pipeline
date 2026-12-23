@@ -1,0 +1,20 @@
+import json, os, pathlib, urllib.request
+
+log = ""
+for name in ["log.txt", "trivy.txt"]:
+    path = pathlib.Path(name)
+    if path.exists():
+        log += path.read_text(errors="replace")[-4000:]
+
+prompt = "A CI pipeline failed. Explain the likely cause and fix in simple words:\n" + log
+url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
+request = urllib.request.Request(
+    url,
+    data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
+    headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+)
+with urllib.request.urlopen(request, timeout=60) as response:
+    result = json.load(response)
+
+for part in result["candidates"][0]["content"]["parts"]:
+    print(part.get("text", ""))
