@@ -1,4 +1,4 @@
-import json, os, pathlib, urllib.request
+import json, os, pathlib, urllib.error, urllib.request
 
 log = ""
 for name in ["log.txt", "trivy.txt"]:
@@ -7,11 +7,14 @@ for name in ["log.txt", "trivy.txt"]:
         log += path.read_text(errors="replace")[-4000:]
 
 prompt = "A CI pipeline failed. Explain the likely cause and fix in simple words:\n" + log
-url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
 request = urllib.request.Request(
-    url,
-    data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
-    headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+    "https://api.groq.com/openai/v1/chat/completions",
+    data=json.dumps({"model": "openai/gpt-oss-20b", "messages": [{"role": "user", "content": prompt}]}).encode(),
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + os.environ["GROQ_API_KEY"].strip(),
+        "User-Agent": "ci-explainer",
+    },
 )
 try:
     response = urllib.request.urlopen(request, timeout=60)
@@ -20,5 +23,4 @@ except urllib.error.HTTPError as error:
 with response:
     result = json.load(response)
 
-for part in result["candidates"][0]["content"]["parts"]:
-    print(part.get("text", ""))
+print(result["choices"][0]["message"]["content"])
