@@ -26,7 +26,8 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install --only-binary :all: -r requirements.txt 2>&1 | tee -a log.txt
+        run: |
+          pip install --only-binary :all: -r requirements.txt 2>&1 | tee -a log.txt
 
       - name: Run tests
         run: python -m pytest 2>&1 | tee -a log.txt
