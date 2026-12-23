@@ -13,7 +13,11 @@ request = urllib.request.Request(
     data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
     headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]},
 )
-with urllib.request.urlopen(request, timeout=60) as response:
+try:
+    response = urllib.request.urlopen(request, timeout=60)
+except urllib.error.HTTPError as error:
+    raise SystemExit(error.read().decode())
+with response:
     result = json.load(response)
 
 for part in result["candidates"][0]["content"]["parts"]:
