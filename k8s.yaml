@@ -12,11 +12,20 @@ spec:
       labels:
         app: ai-cicd
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: ai-cicd
           image: ai-cicd:v1
           ports:
             - containerPort: 5000
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+              ephemeral-storage: 50Mi
+            limits:
+              memory: 128Mi
+              ephemeral-storage: 100Mi
 ---
 apiVersion: v1
 kind: Service
