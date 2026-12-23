@@ -1,4 +1,4 @@
-name: CI Pipeline
+ name: CI Pipeline
 
 on:
   push:
@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Get the code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -28,6 +30,11 @@ jobs:
 
       - name: Run tests
         run: python -m pytest 2>&1 | tee -a log.txt
+
+      - name: SonarQube scan
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
       - name: Build Docker image
         run: docker build -t ai-cicd:${{ github.sha }} . 2>&1 | tee -a log.txt
