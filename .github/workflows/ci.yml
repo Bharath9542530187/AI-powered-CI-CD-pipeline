@@ -26,13 +26,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt 2>&1 | tee -a log.txt
+        run: pip install --only-binary :all: -r requirements.txt 2>&1 | tee -a log.txt
 
       - name: Run tests
         run: python -m pytest 2>&1 | tee -a log.txt
 
       - name: SonarQube scan
-        uses: SonarSource/sonarqube-scan-action@v8.5.1
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
@@ -40,7 +40,7 @@ jobs:
         run: docker build -t ai-cicd:${{ github.sha }} . 2>&1 | tee -a log.txt
 
       - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@v0.35.0
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
         with:
           image-ref: ai-cicd:${{ github.sha }}
           severity: CRITICAL
