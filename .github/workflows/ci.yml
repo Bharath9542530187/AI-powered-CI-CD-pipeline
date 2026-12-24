@@ -14,6 +14,8 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      risk: ${{ steps.risk.outputs.level }}
     steps:
       - name: Get the code
         uses: actions/checkout@v4
@@ -59,8 +61,21 @@ jobs:
         if: always()
         run: cat trivy.txt || true
 
+      - name: Risk score
+        id: risk
+        run: python risk.py
+
       - name: Explain failure with AI
         if: failure()
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python explain.py
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ needs.build.outputs.risk == 'high' && 'production' || 'staging' }}
+    steps:
+      - name: Release approved
+        run: echo "Release approved"
