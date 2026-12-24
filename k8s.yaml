@@ -29,7 +29,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: ai-cicd
-          image: ghcr.io/bharath9542530187/ai-cicd:54189ee6fa6ea2b8ecde68ec234ec25b05c7b8a5
+          image: ghcr.io/bharath9542530187/ai-cicd:40009012f5ff7877a9733c1fede87b108e908749
           ports:
             - containerPort: 5000
           volumeMounts:
