@@ -14,7 +14,7 @@ PAGE = """
 <form method="post" action="/add">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input name="title" placeholder="New task" required maxlength="100">
-  <button>Add</button>
+  <button>Add task</button>
 </form>
 <ul>
 {% for task in tasks %}
