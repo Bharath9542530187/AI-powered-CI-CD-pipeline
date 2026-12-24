@@ -32,6 +32,12 @@ jobs:
       - name: Run tests
         run: python -m pytest 2>&1 | tee -a log.txt
 
+      - name: AI code review
+        continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python review.py
+
       - name: SonarQube scan
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
         env:
