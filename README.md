@@ -143,3 +143,17 @@ Run `git pull` before editing locally, because the pipeline also commits to the 
 - The SonarQube quality gate does not block the pipeline
 - The image is rebuilt before publishing, so it is not the exact one Trivy scanned
 - AI feedback can be wrong
+
+
+
+What makes this project different?
+A normal CI/CD project only automates deployment.
+
+Our project will additionally:
+1. Analyze failed CI/CD jobs using AI.
+2. Explain Docker build failures.
+3. Analyze Kubernetes deployment errors.
+4. Detect vulnerabilities before deployment.
+5. Assess deployment risks.
+6. Recommend rollback when deployment health deteriorates.
+7. Generate incident reports.
