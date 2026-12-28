@@ -3,7 +3,8 @@
 A to-do app with a pipeline that tests, reviews, scans and deploys every change.
 
 ## Problem it solves
-Manual testing and deployment are slow and error-prone. Risky changes can reach users unchecked, and error logs are hard to read. This project automates the checks, explains failures with AI and asks for approval on high-risk changes.
+AI-powered CI/CD pipeline that tests, reviews, scans and deploys a to-do application.
+Manual testing and deployment are slow and error-prone. Risky changes can reach users unchecked, and error logs are hard to read. This project automates the checks and deployment, explains failures with AI and asks for approval on high-risk changes.
 
 ## Architecture
 ```mermaid
