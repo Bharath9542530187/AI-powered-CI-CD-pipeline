@@ -148,13 +148,12 @@ Run `git pull` before editing locally, because the pipeline also commits to the 
 
 
 What makes this project different?
-A normal CI/CD project only automates deployment.
 
-Our project will additionally:
-1. Analyze failed CI/CD jobs using AI.
-2. Explain Docker build failures.
-3. Analyze Kubernetes deployment errors.
-4. Detect vulnerabilities before deployment.
-5. Assess deployment risks.
-6. Recommend rollback when deployment health deteriorates.
-7. Generate incident reports.
+A basic CI/CD pipeline builds, tests and deploys code. My project also:
+
+Reviews code changes using AI
+Explains build failures in simple words
+Scans code with SonarQube and images with Trivy
+Calculates a risk score from the changed files
+Requires manual approval for high-risk changes
+Deploys automatically using Argo CD (GitOps)
